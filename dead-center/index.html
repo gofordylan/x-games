@@ -11,6 +11,7 @@
     <meta name="twitter:description" content="A dot appears. Remember where it was. Tap that spot.">
     <meta name="twitter:image" content="https://spoton.dylanbrodeur.org/og-image.png">
     <meta property="og:image" content="https://spoton.dylanbrodeur.org/og-image.png">
+    <link rel="icon" type="image/png" href="favicon.png">
     <title>Spot On</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,8 +24,7 @@
             <h1>SPOT ON</h1>
             <hr>
             <p class="desc">A dot appears. It disappears. Tap where it was.</p>
-            <p class="meta">5 rounds / avg distance</p>
-            <p id="challenge-text" class="challenge hidden"></p>
+            <p class="meta">Look closely. It happens fast.</p>
         </div>
         <button id="start-btn">I'M READY</button>
     </div>
@@ -69,12 +69,8 @@
             </div>
             <hr>
             <p id="final-comment" class="comment"></p>
-            <div id="challenge-result" class="challenge-result hidden"></div>
         </div>
-        <div class="username-input">
-            <span class="at-sign">@</span>
-            <input type="text" id="username" placeholder="your X handle" autocomplete="off" autocapitalize="off" spellcheck="false">
-        </div>
+        <canvas id="proof-canvas" class="hidden"></canvas>
         <div class="result-actions">
             <button id="share-btn">SHARE</button>
             <button id="replay-btn">AGAIN</button>

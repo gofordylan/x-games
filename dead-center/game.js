@@ -5,28 +5,12 @@
     const EDGE_PADDING = 60;
     const DOT_SHOW_DURATION = 80;
 
-    const params = new URLSearchParams(window.location.search);
-    const challengeScore = parseFloat(params.get('c'));
-    const challengeUser = params.get('u') || null;
-
     const state = {
         round: 0,
         distances: [],
         target: { x: 0, y: 0 },
         waitingForTap: false,
     };
-
-    // Show challenge on title screen if present
-    if (challengeScore && !isNaN(challengeScore)) {
-        const el = $('#challenge-text');
-        const who = challengeUser ? `@${challengeUser}` : 'Someone';
-        el.textContent = `${who} scored ${challengeScore}px. Can you beat it?`;
-        el.classList.remove('hidden');
-    }
-
-    // Restore saved username
-    const savedUser = localStorage.getItem('spoton_username');
-    if (savedUser) $('#username').value = savedUser;
 
     function showScreen(name) {
         document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
@@ -154,13 +138,141 @@
         return comments[grade];
     }
 
+    function generateProofImage(avg, grade, comment, distances) {
+        const canvas = $('#proof-canvas');
+        const scale = 2;
+        const w = 600;
+        const h = 400;
+        canvas.width = w * scale;
+        canvas.height = h * scale;
+        canvas.style.width = w + 'px';
+        canvas.style.height = h + 'px';
+
+        const ctx = canvas.getContext('2d');
+        ctx.scale(scale, scale);
+
+        // Background
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+
+        // Border
+        ctx.strokeStyle = '#e0e0e0';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(0.5, 0.5, w - 1, h - 1);
+
+        // Font setup
+        const mono = '"JetBrains Mono", monospace';
+
+        // Header
+        ctx.fillStyle = '#999999';
+        ctx.font = `400 11px ${mono}`;
+        ctx.textAlign = 'left';
+        ctx.fillText('SPOT ON', 40, 50);
+        ctx.textAlign = 'right';
+        ctx.fillText('RESULTS', w - 40, 50);
+
+        // Rule
+        ctx.strokeStyle = '#e0e0e0';
+        ctx.beginPath();
+        ctx.moveTo(40, 65);
+        ctx.lineTo(w - 40, 65);
+        ctx.stroke();
+
+        // Round dots
+        const dotSize = 10;
+        const dotGap = 14;
+        const totalDotsWidth = distances.length * dotSize + (distances.length - 1) * dotGap;
+        let dotX = (w - totalDotsWidth) / 2;
+        const dotY = 90;
+
+        distances.forEach((d) => {
+            ctx.beginPath();
+            ctx.arc(dotX + dotSize / 2, dotY, dotSize / 2, 0, Math.PI * 2);
+            ctx.fillStyle = d < 20 ? '#22c55e' : d < 50 ? '#eab308' : '#ff3333';
+            ctx.fill();
+            dotX += dotSize + dotGap;
+        });
+
+        // Rule
+        ctx.strokeStyle = '#e0e0e0';
+        ctx.beginPath();
+        ctx.moveTo(40, 115);
+        ctx.lineTo(w - 40, 115);
+        ctx.stroke();
+
+        // AVG DISTANCE
+        ctx.fillStyle = '#999999';
+        ctx.font = `400 11px ${mono}`;
+        ctx.textAlign = 'left';
+        ctx.fillText('AVG DISTANCE', 40, 150);
+
+        ctx.fillStyle = '#111111';
+        ctx.font = `700 13px ${mono}`;
+        ctx.textAlign = 'right';
+        const distText = avg.toFixed(1);
+        const pxWidth = ctx.measureText('px').width;
+        ctx.fillText(distText, w - 40 - pxWidth - 2, 150);
+        ctx.fillStyle = '#999999';
+        ctx.font = `400 11px ${mono}`;
+        ctx.fillText('px', w - 40, 150);
+
+        // GRADE
+        ctx.fillStyle = '#999999';
+        ctx.font = `400 11px ${mono}`;
+        ctx.textAlign = 'left';
+        ctx.fillText('GRADE', 40, 180);
+
+        ctx.fillStyle = '#111111';
+        ctx.font = `700 13px ${mono}`;
+        ctx.textAlign = 'right';
+        ctx.fillText(grade, w - 40, 180);
+
+        // Rule
+        ctx.strokeStyle = '#e0e0e0';
+        ctx.beginPath();
+        ctx.moveTo(40, 200);
+        ctx.lineTo(w - 40, 200);
+        ctx.stroke();
+
+        // Comment
+        ctx.fillStyle = '#999999';
+        ctx.font = `italic 400 11px ${mono}`;
+        ctx.textAlign = 'center';
+        ctx.fillText('"' + comment + '"', w / 2, 235);
+
+        // Individual round scores
+        ctx.font = `400 10px ${mono}`;
+        ctx.fillStyle = '#999999';
+        const roundY = 270;
+        const roundWidth = (w - 80) / distances.length;
+        distances.forEach((d, i) => {
+            const rx = 40 + roundWidth * i + roundWidth / 2;
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#999999';
+            ctx.fillText(`R${i + 1}`, rx, roundY);
+            ctx.fillStyle = d < 20 ? '#22c55e' : d < 50 ? '#eab308' : '#ff3333';
+            ctx.font = `700 11px ${mono}`;
+            ctx.fillText(d.toFixed(1) + 'px', rx, roundY + 18);
+            ctx.font = `400 10px ${mono}`;
+        });
+
+        // Footer
+        ctx.fillStyle = '#e0e0e0';
+        ctx.font = `400 10px ${mono}`;
+        ctx.textAlign = 'center';
+        ctx.fillText('spoton.dylanbrodeur.org', w / 2, h - 30);
+
+        return canvas;
+    }
+
     function showResults() {
         const avg = state.distances.reduce((a, b) => a + b, 0) / state.distances.length;
         const grade = gradeDistance(avg);
+        const comment = getComment(grade);
 
         $('#final-distance').textContent = avg.toFixed(1);
         $('#final-grade').textContent = grade;
-        $('#final-comment').textContent = getComment(grade);
+        $('#final-comment').textContent = comment;
 
         const detail = $('#rounds-detail');
         detail.innerHTML = '';
@@ -170,17 +282,7 @@
             detail.appendChild(dot);
         });
 
-        // Challenge comparison
-        if (challengeScore && !isNaN(challengeScore)) {
-            const el = $('#challenge-result');
-            const won = avg < challengeScore;
-            const them = challengeUser ? `@${challengeUser}` : 'THEM';
-            el.classList.remove('hidden', 'win', 'lose');
-            el.classList.add(won ? 'win' : 'lose');
-            el.textContent = won
-                ? `YOU WIN — ${avg.toFixed(1)}px vs ${them} ${challengeScore}px`
-                : `YOU LOSE — ${avg.toFixed(1)}px vs ${them} ${challengeScore}px`;
-        }
+        generateProofImage(avg, grade, comment, state.distances);
 
         $('#game-hud').classList.add('hidden');
         showScreen('result');
@@ -204,12 +306,6 @@
                 cb();
             }
         }, 800);
-    }
-
-    function getUsername() {
-        const val = $('#username').value.trim().replace(/^@/, '');
-        if (val) localStorage.setItem('spoton_username', val);
-        return val;
     }
 
     function startGame() {
@@ -240,12 +336,10 @@
         const grade = $('#final-grade').textContent;
         const comment = getComment(grade);
         const emoji = buildEmojiGrid();
-        const user = getUsername();
-        const userParam = user ? `&u=${encodeURIComponent(user)}` : '';
-        const link = `spoton.dylanbrodeur.org?c=${dist}${userParam}`;
+        const link = 'spoton.dylanbrodeur.org';
 
         const text = encodeURIComponent(
-            `SPOT ON \u{1F3AF}\n${emoji}\nAVG: ${dist}px | Grade: ${grade}\n"${comment}"\n\n${link}`
+            `Spot On. \u{1F534}\n${emoji}\nAVG: ${dist}px | Grade: ${grade}\n"${comment}"\n\n${link}`
         );
         window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank');
     }
