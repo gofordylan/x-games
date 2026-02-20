@@ -102,26 +102,6 @@ button:active {
     border-color: var(--text);
 }
 
-/* Rules */
-.rules-block {
-    width: min(80%, 320px);
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
-}
-
-.rule-row {
-    display: flex;
-    gap: 1rem;
-    align-items: baseline;
-}
-
-.rule-num {
-    color: var(--dim);
-    font-size: 11px;
-    flex-shrink: 0;
-}
-
 /* Countdown */
 #countdown {
     position: absolute;
@@ -274,8 +254,8 @@ button:active {
     background: var(--rule);
 }
 
-.round-dot.good { background: #111; }
-.round-dot.ok { background: var(--dim); }
+.round-dot.good { background: #22c55e; }
+.round-dot.ok { background: #eab308; }
 .round-dot.bad { background: var(--accent); }
 
 .result-row {

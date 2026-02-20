@@ -118,11 +118,11 @@
     }
 
     function gradeDistance(avg) {
-        if (avg < 10) return 'S';
-        if (avg < 20) return 'A+';
-        if (avg < 35) return 'A';
-        if (avg < 55) return 'B';
-        if (avg < 80) return 'C';
+        if (avg < 5) return 'S';
+        if (avg < 10) return 'A+';
+        if (avg < 15) return 'A';
+        if (avg < 25) return 'B';
+        if (avg < 40) return 'C';
         return 'D';
     }
 
@@ -188,8 +188,7 @@
     }
 
     // Events
-    $('#start-btn').addEventListener('click', () => showScreen('rules'));
-    $('#rules-btn').addEventListener('click', startGame);
+    $('#start-btn').addEventListener('click', startGame);
     $('#share-btn').addEventListener('click', shareOnX);
     $('#replay-btn').addEventListener('click', () => showScreen('title'));
 
