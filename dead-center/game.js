@@ -5,12 +5,21 @@
     const EDGE_PADDING = 60;
     const DOT_SHOW_DURATION = 80;
 
+    const challengeScore = parseFloat(new URLSearchParams(window.location.search).get('c'));
+
     const state = {
         round: 0,
         distances: [],
         target: { x: 0, y: 0 },
         waitingForTap: false,
     };
+
+    // Show challenge on title screen if present
+    if (challengeScore && !isNaN(challengeScore)) {
+        const el = $('#challenge-text');
+        el.textContent = `Someone scored ${challengeScore}px. Can you beat it?`;
+        el.classList.remove('hidden');
+    }
 
     function showScreen(name) {
         document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
@@ -154,6 +163,17 @@
             detail.appendChild(dot);
         });
 
+        // Challenge comparison
+        if (challengeScore && !isNaN(challengeScore)) {
+            const el = $('#challenge-result');
+            const won = avg < challengeScore;
+            el.classList.remove('hidden', 'win', 'lose');
+            el.classList.add(won ? 'win' : 'lose');
+            el.textContent = won
+                ? `YOU WIN — ${avg.toFixed(1)}px vs ${challengeScore}px`
+                : `YOU LOSE — ${avg.toFixed(1)}px vs ${challengeScore}px`;
+        }
+
         showScreen('result');
     }
 
@@ -191,11 +211,23 @@
         });
     }
 
+    function buildEmojiGrid() {
+        return state.distances.map((d) => {
+            if (d < 20) return '\u{1F7E2}';
+            if (d < 50) return '\u{1F7E1}';
+            return '\u{1F534}';
+        }).join('');
+    }
+
     function shareOnX() {
         const dist = $('#final-distance').textContent;
         const grade = $('#final-grade').textContent;
+        const comment = getComment(grade);
+        const emoji = buildEmojiGrid();
+        const link = `spoton.dylanbrodeur.org?c=${dist}`;
+
         const text = encodeURIComponent(
-            `I was ${dist}px off on Spot On (Grade: ${grade}). Think you can do better?\n\nspoton.dylanbrodeur.org`
+            `SPOT ON \u{1F3AF}\n${emoji}\nAVG: ${dist}px | Grade: ${grade}\n"${comment}"\n\n${link}`
         );
         window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank');
     }
