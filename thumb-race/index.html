@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta property="og:title" content="Thumb Race">
+    <meta property="og:description" content="How fast can your thumbs go? 10-second sprint.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Thumb Race">
+    <meta name="twitter:description" content="How fast can your thumbs go? 10-second sprint.">
+    <title>Thumb Race</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="title-screen" class="screen active">
+        <h1>THUMB<br>RACE</h1>
+        <p class="tagline">How fast can your thumbs go?</p>
+        <button id="start-btn">TAP TO START</button>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <div id="countdown"></div>
+        <div id="hud">
+            <span id="timer">10.0</span>
+            <span id="tap-count">0</span>
+        </div>
+        <div id="zones">
+            <div id="left-zone" class="zone">L</div>
+            <div id="right-zone" class="zone">R</div>
+        </div>
+    </div>
+
+    <div id="result-screen" class="screen">
+        <h2>RESULTS</h2>
+        <div class="stat">
+            <span class="stat-value" id="final-tps">0.0</span>
+            <span class="stat-label">taps/sec</span>
+        </div>
+        <div class="stat">
+            <span class="stat-value" id="final-accuracy">0%</span>
+            <span class="stat-label">accuracy</span>
+        </div>
+        <div class="stat">
+            <span class="stat-value" id="final-score">0</span>
+            <span class="stat-label">score</span>
+        </div>
+        <button id="share-btn">SHARE ON X</button>
+        <button id="replay-btn">PLAY AGAIN</button>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
