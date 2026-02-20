@@ -3,7 +3,7 @@
 
     const TOTAL_ROUNDS = 5;
     const EDGE_PADDING = 60;
-    const DOT_SHOW_DURATION = 350;
+    const DOT_SHOW_DURATION = 150;
 
     const state = {
         round: 0,
