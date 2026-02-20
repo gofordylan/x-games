@@ -182,6 +182,7 @@
                 : `YOU LOSE — ${avg.toFixed(1)}px vs ${them} ${challengeScore}px`;
         }
 
+        $('#game-hud').classList.add('hidden');
         showScreen('result');
     }
 
@@ -212,12 +213,12 @@
     }
 
     function startGame() {
-        getUsername();
         state.round = 0;
         state.distances = [];
         state.waitingForTap = false;
         $('#target-dot').classList.add('hidden');
         $('#reveal-overlay').classList.add('hidden');
+        $('#game-hud').classList.remove('hidden');
         showScreen('game');
         $('#round-indicator').textContent = `1 / ${TOTAL_ROUNDS}`;
 
@@ -252,7 +253,10 @@
     // Events
     $('#start-btn').addEventListener('click', startGame);
     $('#share-btn').addEventListener('click', shareOnX);
-    $('#replay-btn').addEventListener('click', () => showScreen('title'));
+    $('#replay-btn').addEventListener('click', () => {
+        $('#game-hud').classList.add('hidden');
+        showScreen('title');
+    });
 
     $('#tap-area').addEventListener('touchstart', handleTap);
     $('#tap-area').addEventListener('mousedown', handleTap);

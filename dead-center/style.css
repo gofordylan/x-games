@@ -156,7 +156,7 @@ button:active {
 }
 
 #game-hud {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     right: 0;
@@ -166,8 +166,13 @@ button:active {
     font-size: 11px;
     color: var(--dim);
     letter-spacing: 0.1em;
-    z-index: 5;
+    z-index: 50;
     border-bottom: 1px solid var(--rule);
+    background: var(--bg);
+}
+
+#game-hud.hidden {
+    display: none;
 }
 
 #target-dot {

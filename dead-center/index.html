@@ -24,18 +24,16 @@
             <p class="meta">5 rounds / avg distance</p>
             <p id="challenge-text" class="challenge hidden"></p>
         </div>
-        <div class="username-input">
-            <span class="at-sign">@</span>
-            <input type="text" id="username" placeholder="your X handle" autocomplete="off" autocapitalize="off" spellcheck="false">
-        </div>
         <button id="start-btn">I'M READY</button>
     </div>
+
+    <div id="game-hud" class="hidden">
+        <span>SPOT ON</span>
+        <span id="round-indicator"></span>
+    </div>
+
     <div id="game-screen" class="screen">
         <div id="countdown"></div>
-        <div id="game-hud">
-            <span>SPOT ON</span>
-            <span id="round-indicator"></span>
-        </div>
         <div id="target-dot"></div>
         <div id="tap-area"></div>
         <div id="reveal-overlay" class="hidden">
@@ -70,6 +68,10 @@
             <hr>
             <p id="final-comment" class="comment"></p>
             <div id="challenge-result" class="challenge-result hidden"></div>
+        </div>
+        <div class="username-input">
+            <span class="at-sign">@</span>
+            <input type="text" id="username" placeholder="your X handle" autocomplete="off" autocapitalize="off" spellcheck="false">
         </div>
         <div class="result-actions">
             <button id="share-btn">SHARE</button>
