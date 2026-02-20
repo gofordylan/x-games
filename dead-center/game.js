@@ -3,7 +3,7 @@
 
     const TOTAL_ROUNDS = 5;
     const EDGE_PADDING = 60;
-    const DOT_SHOW_DURATION = 1200;
+    const DOT_SHOW_DURATION = 600;
 
     const state = {
         round: 0,
@@ -159,7 +159,7 @@
         const dist = $('#final-distance').textContent;
         const grade = $('#final-grade').textContent;
         const text = encodeURIComponent(
-            `I was ${dist}px off on Dead Center (Grade: ${grade}). Think you can do better?\n\ndeadcenter.dylanbrodeur.org`
+            `I was ${dist}px off on Spot On (Grade: ${grade}). Think you can do better?\n\nspoton.dylanbrodeur.org`
         );
         window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank');
     }
