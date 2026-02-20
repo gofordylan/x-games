@@ -126,12 +126,25 @@
         return 'D';
     }
 
+    function getComment(grade) {
+        const comments = {
+            'S': 'Inhuman.',
+            'A+': 'Surgically precise.',
+            'A': 'Not bad. Not bad at all.',
+            'B': 'Is that the best you could do?',
+            'C': 'Your eyes okay?',
+            'D': 'Were you even looking?',
+        };
+        return comments[grade];
+    }
+
     function showResults() {
         const avg = state.distances.reduce((a, b) => a + b, 0) / state.distances.length;
         const grade = gradeDistance(avg);
 
         $('#final-distance').textContent = avg.toFixed(1);
         $('#final-grade').textContent = grade;
+        $('#final-comment').textContent = getComment(grade);
 
         const detail = $('#rounds-detail');
         detail.innerHTML = '';

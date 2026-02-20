@@ -274,6 +274,14 @@ button:active {
     font-weight: 700;
 }
 
+.comment {
+    font-size: 11px;
+    color: var(--dim);
+    font-style: italic;
+    margin-top: 1rem;
+    text-align: center;
+}
+
 .result-actions {
     display: flex;
     gap: 0.8rem;
