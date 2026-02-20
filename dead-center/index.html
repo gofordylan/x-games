@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta property="og:title" content="Dead Center">
+    <meta property="og:description" content="Tap the exact center of your screen. Sounds easy.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Dead Center">
+    <meta name="twitter:description" content="Tap the exact center of your screen. Sounds easy.">
+    <title>Dead Center</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="title-screen" class="screen active">
+        <h1>DEAD<br>CENTER</h1>
+        <p class="tagline">Tap the exact center of your screen.</p>
+        <p class="tagline-sub">Sounds easy.</p>
+        <button id="start-btn">TAP TO START</button>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <div id="round-indicator"></div>
+        <div id="tap-area"></div>
+        <div id="reveal-overlay" class="hidden">
+            <div id="crosshair-center"></div>
+            <div id="crosshair-tap"></div>
+            <div id="distance-line"></div>
+            <div id="distance-label"></div>
+        </div>
+    </div>
+
+    <div id="disruption-screen" class="screen">
+        <div id="disruption-animation"></div>
+    </div>
+
+    <div id="result-screen" class="screen">
+        <h2>RESULTS</h2>
+        <div class="rounds-detail" id="rounds-detail"></div>
+        <div class="stat">
+            <span class="stat-value" id="final-distance">0.0</span>
+            <span class="stat-label">avg pixels off</span>
+        </div>
+        <div class="stat">
+            <span class="stat-value" id="final-grade"></span>
+            <span class="stat-label">grade</span>
+        </div>
+        <button id="share-btn">SHARE ON X</button>
+        <button id="replay-btn">PLAY AGAIN</button>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

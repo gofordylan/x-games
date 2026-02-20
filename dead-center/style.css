@@ -1,0 +1,205 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100dvh;
+    overflow: hidden;
+    background: #000;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* Title */
+#title-screen h1 {
+    font-size: clamp(3rem, 15vw, 6rem);
+    font-weight: 900;
+    text-align: center;
+    letter-spacing: 0.05em;
+    text-shadow: 0 0 40px rgba(168, 85, 247, 0.5);
+}
+
+.tagline {
+    font-size: clamp(0.9rem, 4vw, 1.2rem);
+    color: #aaa;
+    margin-top: 0.5rem;
+}
+
+.tagline-sub {
+    font-size: clamp(0.8rem, 3.5vw, 1rem);
+    color: #555;
+    margin-top: 0.3rem;
+    font-style: italic;
+}
+
+#start-btn, #share-btn {
+    margin-top: 3rem;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    background: #fff;
+    color: #000;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+}
+
+#replay-btn {
+    margin-top: 1rem;
+    padding: 0.8rem 2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: transparent;
+    color: #888;
+    border: 1px solid #333;
+    border-radius: 100px;
+    cursor: pointer;
+}
+
+/* Game */
+#game-screen {
+    cursor: crosshair;
+}
+
+#round-indicator {
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.85rem;
+    color: #444;
+    letter-spacing: 0.2em;
+    z-index: 5;
+}
+
+#tap-area {
+    position: absolute;
+    inset: 0;
+}
+
+#reveal-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+}
+
+#reveal-overlay.hidden {
+    display: none;
+}
+
+#crosshair-center {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(168, 85, 247, 0.8);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#crosshair-tap {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#distance-line {
+    position: absolute;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.3);
+    transform-origin: left center;
+}
+
+#distance-label {
+    position: absolute;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    transform: translate(-50%, -50%);
+}
+
+/* Disruption */
+#disruption-screen {
+    background: #000;
+}
+
+#disruption-animation {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #111 25%, #0a0a0a 50%, #111 75%);
+    background-size: 200% 200%;
+    animation: disrupt 0.8s ease-in-out;
+}
+
+@keyframes disrupt {
+    0% { background-position: 0% 0%; opacity: 1; }
+    50% { background-position: 100% 100%; opacity: 0.5; }
+    100% { background-position: 0% 0%; opacity: 1; }
+}
+
+/* Results */
+#result-screen h2 {
+    font-size: 1.2rem;
+    letter-spacing: 0.2em;
+    color: #888;
+    margin-bottom: 1rem;
+}
+
+.rounds-detail {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.round-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #333;
+}
+
+.round-dot.good { background: #22c55e; }
+.round-dot.ok { background: #eab308; }
+.round-dot.bad { background: #ef4444; }
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.stat-value {
+    font-size: clamp(2.5rem, 12vw, 4rem);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: #888;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
