@@ -5,7 +5,9 @@
     const EDGE_PADDING = 60;
     const DOT_SHOW_DURATION = 80;
 
-    const challengeScore = parseFloat(new URLSearchParams(window.location.search).get('c'));
+    const params = new URLSearchParams(window.location.search);
+    const challengeScore = parseFloat(params.get('c'));
+    const challengeUser = params.get('u') || null;
 
     const state = {
         round: 0,
@@ -17,9 +19,14 @@
     // Show challenge on title screen if present
     if (challengeScore && !isNaN(challengeScore)) {
         const el = $('#challenge-text');
-        el.textContent = `Someone scored ${challengeScore}px. Can you beat it?`;
+        const who = challengeUser ? `@${challengeUser}` : 'Someone';
+        el.textContent = `${who} scored ${challengeScore}px. Can you beat it?`;
         el.classList.remove('hidden');
     }
+
+    // Restore saved username
+    const savedUser = localStorage.getItem('spoton_username');
+    if (savedUser) $('#username').value = savedUser;
 
     function showScreen(name) {
         document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
@@ -167,11 +174,12 @@
         if (challengeScore && !isNaN(challengeScore)) {
             const el = $('#challenge-result');
             const won = avg < challengeScore;
+            const them = challengeUser ? `@${challengeUser}` : 'THEM';
             el.classList.remove('hidden', 'win', 'lose');
             el.classList.add(won ? 'win' : 'lose');
             el.textContent = won
-                ? `YOU WIN — ${avg.toFixed(1)}px vs ${challengeScore}px`
-                : `YOU LOSE — ${avg.toFixed(1)}px vs ${challengeScore}px`;
+                ? `YOU WIN — ${avg.toFixed(1)}px vs ${them} ${challengeScore}px`
+                : `YOU LOSE — ${avg.toFixed(1)}px vs ${them} ${challengeScore}px`;
         }
 
         showScreen('result');
@@ -197,7 +205,14 @@
         }, 800);
     }
 
+    function getUsername() {
+        const val = $('#username').value.trim().replace(/^@/, '');
+        if (val) localStorage.setItem('spoton_username', val);
+        return val;
+    }
+
     function startGame() {
+        getUsername();
         state.round = 0;
         state.distances = [];
         state.waitingForTap = false;
@@ -224,7 +239,9 @@
         const grade = $('#final-grade').textContent;
         const comment = getComment(grade);
         const emoji = buildEmojiGrid();
-        const link = `spoton.dylanbrodeur.org?c=${dist}`;
+        const user = getUsername();
+        const userParam = user ? `&u=${encodeURIComponent(user)}` : '';
+        const link = `spoton.dylanbrodeur.org?c=${dist}${userParam}`;
 
         const text = encodeURIComponent(
             `SPOT ON \u{1F3AF}\n${emoji}\nAVG: ${dist}px | Grade: ${grade}\n"${comment}"\n\n${link}`

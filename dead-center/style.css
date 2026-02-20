@@ -102,6 +102,36 @@ button:active {
     border-color: var(--text);
 }
 
+/* Username input */
+.username-input {
+    display: flex;
+    align-items: center;
+    margin-top: 2rem;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.3rem;
+}
+
+.at-sign {
+    color: var(--dim);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#username {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text);
+    padding: 0.3rem 0.3rem;
+    width: 160px;
+}
+
+#username::placeholder {
+    color: var(--rule);
+}
+
 /* Countdown */
 #countdown {
     position: absolute;
