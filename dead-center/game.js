@@ -2,10 +2,14 @@
     const $ = (sel) => document.querySelector(sel);
 
     const TOTAL_ROUNDS = 5;
+    const EDGE_PADDING = 60;
+    const DOT_SHOW_DURATION = 1200;
 
     const state = {
         round: 0,
         distances: [],
+        target: { x: 0, y: 0 },
+        waitingForTap: false,
     };
 
     function showScreen(name) {
@@ -17,46 +21,60 @@
         if (navigator.vibrate) navigator.vibrate(ms);
     }
 
-    function getCenter() {
-        return {
-            x: window.innerWidth / 2,
-            y: window.innerHeight / 2,
-        };
-    }
-
     function getDistance(x1, y1, x2, y2) {
         return Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2);
     }
 
+    function randomTarget() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        return {
+            x: EDGE_PADDING + Math.random() * (w - EDGE_PADDING * 2),
+            y: EDGE_PADDING + Math.random() * (h - EDGE_PADDING * 2),
+        };
+    }
+
+    function showTargetDot() {
+        state.waitingForTap = false;
+        state.target = randomTarget();
+
+        const dot = $('#target-dot');
+        dot.style.left = state.target.x + 'px';
+        dot.style.top = state.target.y + 'px';
+        dot.classList.remove('hidden');
+
+        setTimeout(() => {
+            dot.classList.add('hidden');
+            state.waitingForTap = true;
+        }, DOT_SHOW_DURATION);
+    }
+
     function showReveal(tapX, tapY) {
-        const center = getCenter();
-        const dist = getDistance(tapX, tapY, center.x, center.y);
+        const target = state.target;
+        const dist = getDistance(tapX, tapY, target.x, target.y);
 
         state.distances.push(dist);
 
-        // Position elements
         const overlay = $('#reveal-overlay');
         const centerEl = $('#crosshair-center');
         const tapEl = $('#crosshair-tap');
         const lineEl = $('#distance-line');
         const labelEl = $('#distance-label');
 
-        centerEl.style.left = center.x + 'px';
-        centerEl.style.top = center.y + 'px';
+        centerEl.style.left = target.x + 'px';
+        centerEl.style.top = target.y + 'px';
 
         tapEl.style.left = tapX + 'px';
         tapEl.style.top = tapY + 'px';
 
-        // Line between points
-        const angle = Math.atan2(center.y - tapY, center.x - tapX);
+        const angle = Math.atan2(target.y - tapY, target.x - tapX);
         lineEl.style.left = tapX + 'px';
         lineEl.style.top = tapY + 'px';
         lineEl.style.width = dist + 'px';
         lineEl.style.transform = `rotate(${angle}rad)`;
 
-        // Distance label at midpoint
-        labelEl.style.left = (tapX + center.x) / 2 + 'px';
-        labelEl.style.top = (tapY + center.y) / 2 - 20 + 'px';
+        labelEl.style.left = (tapX + target.x) / 2 + 'px';
+        labelEl.style.top = (tapY + target.y) / 2 - 20 + 'px';
         labelEl.textContent = dist.toFixed(1) + 'px';
 
         overlay.classList.remove('hidden');
@@ -77,11 +95,12 @@
         setTimeout(() => {
             showScreen('game');
             $('#round-indicator').textContent = `${state.round + 1} / ${TOTAL_ROUNDS}`;
+            showTargetDot();
         }, 800);
     }
 
     function handleTap(e) {
-        if (state.round >= TOTAL_ROUNDS) return;
+        if (!state.waitingForTap) return;
 
         let x, y;
         if (e.type === 'touchstart') {
@@ -93,16 +112,17 @@
             y = e.clientY;
         }
 
+        state.waitingForTap = false;
         state.round++;
         showReveal(x, y);
     }
 
     function gradeDistance(avg) {
-        if (avg < 5) return 'S';
-        if (avg < 10) return 'A+';
-        if (avg < 20) return 'A';
-        if (avg < 35) return 'B';
-        if (avg < 50) return 'C';
+        if (avg < 10) return 'S';
+        if (avg < 20) return 'A+';
+        if (avg < 35) return 'A';
+        if (avg < 55) return 'B';
+        if (avg < 80) return 'C';
         return 'D';
     }
 
@@ -113,12 +133,11 @@
         $('#final-distance').textContent = avg.toFixed(1);
         $('#final-grade').textContent = grade;
 
-        // Round dots
         const detail = $('#rounds-detail');
         detail.innerHTML = '';
         state.distances.forEach((d) => {
             const dot = document.createElement('div');
-            dot.className = 'round-dot ' + (d < 15 ? 'good' : d < 40 ? 'ok' : 'bad');
+            dot.className = 'round-dot ' + (d < 20 ? 'good' : d < 50 ? 'ok' : 'bad');
             detail.appendChild(dot);
         });
 
@@ -128,22 +147,26 @@
     function startGame() {
         state.round = 0;
         state.distances = [];
+        state.waitingForTap = false;
+        $('#target-dot').classList.add('hidden');
+        $('#reveal-overlay').classList.add('hidden');
         showScreen('game');
         $('#round-indicator').textContent = `1 / ${TOTAL_ROUNDS}`;
-        $('#reveal-overlay').classList.add('hidden');
+        showTargetDot();
     }
 
     function shareOnX() {
         const dist = $('#final-distance').textContent;
         const grade = $('#final-grade').textContent;
         const text = encodeURIComponent(
-            `I was ${dist}px off Dead Center (Grade: ${grade}). Think you can do better?\n\ndeadcenter.dylanbrodeur.org`
+            `I was ${dist}px off on Dead Center (Grade: ${grade}). Think you can do better?\n\ndeadcenter.dylanbrodeur.org`
         );
         window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank');
     }
 
     // Events
-    $('#start-btn').addEventListener('click', startGame);
+    $('#start-btn').addEventListener('click', () => showScreen('rules'));
+    $('#rules-btn').addEventListener('click', startGame);
     $('#share-btn').addEventListener('click', shareOnX);
     $('#replay-btn').addEventListener('click', () => showScreen('title'));
 

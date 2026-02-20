@@ -76,9 +76,79 @@ html, body {
     cursor: pointer;
 }
 
+/* Rules */
+.rules-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.rule {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.rule-number {
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(168, 85, 247, 0.2);
+    color: rgba(168, 85, 247, 0.9);
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+.rule-text {
+    font-size: clamp(1rem, 4.5vw, 1.3rem);
+    color: #ccc;
+}
+
+.rules-rounds {
+    font-size: 0.85rem;
+    color: #555;
+    margin-top: 0.5rem;
+    text-align: center;
+}
+
+#rules-btn {
+    margin-top: 2rem;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    background: #fff;
+    color: #000;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+}
+
 /* Game */
 #game-screen {
     cursor: crosshair;
+}
+
+#target-dot {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: rgba(168, 85, 247, 0.9);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
+    transition: opacity 0.15s;
+    z-index: 3;
+}
+
+#target-dot.hidden {
+    opacity: 0;
+    pointer-events: none;
 }
 
 #round-indicator {

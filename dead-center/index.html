@@ -5,22 +5,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#000000">
     <meta property="og:title" content="Dead Center">
-    <meta property="og:description" content="Tap the exact center of your screen. Sounds easy.">
+    <meta property="og:description" content="A dot appears. Remember where it was. Tap that spot.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Dead Center">
-    <meta name="twitter:description" content="Tap the exact center of your screen. Sounds easy.">
+    <meta name="twitter:description" content="A dot appears. Remember where it was. Tap that spot.">
     <title>Dead Center</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div id="title-screen" class="screen active">
         <h1>DEAD<br>CENTER</h1>
-        <p class="tagline">Tap the exact center of your screen.</p>
-        <p class="tagline-sub">Sounds easy.</p>
+        <p class="tagline">How sharp is your memory?</p>
         <button id="start-btn">TAP TO START</button>
     </div>
 
+    <div id="rules-screen" class="screen">
+        <div class="rules-content">
+            <div class="rule">
+                <span class="rule-number">1</span>
+                <span class="rule-text">A dot will appear on screen</span>
+            </div>
+            <div class="rule">
+                <span class="rule-number">2</span>
+                <span class="rule-text">It will disappear</span>
+            </div>
+            <div class="rule">
+                <span class="rule-number">3</span>
+                <span class="rule-text">Tap where it was</span>
+            </div>
+            <p class="rules-rounds">5 rounds. Lowest distance wins.</p>
+        </div>
+        <button id="rules-btn">GOT IT</button>
+    </div>
+
     <div id="game-screen" class="screen">
+        <div id="target-dot"></div>
         <div id="round-indicator"></div>
         <div id="tap-area"></div>
         <div id="reveal-overlay" class="hidden">
