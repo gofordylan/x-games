@@ -1,0 +1,175 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100dvh;
+    overflow: hidden;
+    background: #000;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* Title */
+#title-screen h1 {
+    font-size: clamp(3rem, 15vw, 6rem);
+    font-weight: 900;
+    text-align: center;
+    letter-spacing: 0.05em;
+    text-shadow: 0 0 40px rgba(234, 179, 8, 0.5);
+}
+
+.tagline {
+    font-size: clamp(0.9rem, 4vw, 1.2rem);
+    color: #aaa;
+    margin-top: 0.5rem;
+}
+
+.tagline-sub {
+    font-size: clamp(0.8rem, 3.5vw, 1rem);
+    color: #555;
+    margin-top: 0.3rem;
+}
+
+#start-btn, #share-btn {
+    margin-top: 3rem;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    background: #fff;
+    color: #000;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+}
+
+#replay-btn {
+    margin-top: 1rem;
+    padding: 0.8rem 2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: transparent;
+    color: #888;
+    border: 1px solid #333;
+    border-radius: 100px;
+    cursor: pointer;
+}
+
+/* Game */
+#round-indicator {
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.85rem;
+    color: #444;
+    letter-spacing: 0.2em;
+    z-index: 5;
+}
+
+#phase-label {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: #888;
+    margin-bottom: 2rem;
+    min-height: 1.5em;
+}
+
+#pulse-ring {
+    width: clamp(120px, 40vw, 200px);
+    height: clamp(120px, 40vw, 200px);
+    border-radius: 50%;
+    border: 3px solid #333;
+    transition: transform 0.08s, border-color 0.08s, box-shadow 0.08s;
+}
+
+#pulse-ring.beat {
+    transform: scale(1.2);
+    border-color: #eab308;
+    box-shadow: 0 0 40px rgba(234, 179, 8, 0.4);
+}
+
+#pulse-ring.tap {
+    transform: scale(1.15);
+    border-color: #fff;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+}
+
+#tap-zone {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+#feedback {
+    margin-top: 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    min-height: 1.5em;
+    color: #555;
+}
+
+/* Results */
+#result-screen h2 {
+    font-size: 1.2rem;
+    letter-spacing: 0.2em;
+    color: #888;
+    margin-bottom: 1rem;
+}
+
+.rounds-detail {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+}
+
+.round-score {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #555;
+}
+
+.round-score.good { color: #22c55e; }
+.round-score.ok { color: #eab308; }
+.round-score.bad { color: #ef4444; }
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.stat-value {
+    font-size: clamp(2.5rem, 12vw, 4rem);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: #888;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}

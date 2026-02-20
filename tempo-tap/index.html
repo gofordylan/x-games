@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta property="og:title" content="Tempo Tap">
+    <meta property="og:description" content="Can you keep the beat? Tap the rhythm back.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tempo Tap">
+    <meta name="twitter:description" content="Can you keep the beat? Tap the rhythm back.">
+    <title>Tempo Tap</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="title-screen" class="screen active">
+        <h1>TEMPO<br>TAP</h1>
+        <p class="tagline">Can you keep the beat?</p>
+        <p class="tagline-sub">Headphones recommended</p>
+        <button id="start-btn">TAP TO START</button>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <div id="round-indicator"></div>
+        <div id="phase-label"></div>
+        <div id="pulse-ring"></div>
+        <div id="tap-zone"></div>
+        <div id="feedback"></div>
+    </div>
+
+    <div id="result-screen" class="screen">
+        <h2>RESULTS</h2>
+        <div class="rounds-detail" id="rounds-detail"></div>
+        <div class="stat">
+            <span class="stat-value" id="final-accuracy">0%</span>
+            <span class="stat-label">rhythm accuracy</span>
+        </div>
+        <div class="stat">
+            <span class="stat-value" id="final-grade"></span>
+            <span class="stat-label">grade</span>
+        </div>
+        <button id="share-btn">SHARE ON X</button>
+        <button id="replay-btn">PLAY AGAIN</button>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
