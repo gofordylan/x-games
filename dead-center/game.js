@@ -144,6 +144,26 @@
         showScreen('result');
     }
 
+    function runCountdown(cb) {
+        const el = $('#countdown');
+        el.classList.remove('hidden');
+        let count = 3;
+        el.textContent = count;
+
+        const interval = setInterval(() => {
+            count--;
+            if (count > 0) {
+                el.textContent = count;
+            } else if (count === 0) {
+                el.textContent = 'GO!';
+            } else {
+                clearInterval(interval);
+                el.classList.add('hidden');
+                cb();
+            }
+        }, 800);
+    }
+
     function startGame() {
         state.round = 0;
         state.distances = [];
@@ -152,7 +172,10 @@
         $('#reveal-overlay').classList.add('hidden');
         showScreen('game');
         $('#round-indicator').textContent = `1 / ${TOTAL_ROUNDS}`;
-        showTargetDot();
+
+        runCountdown(() => {
+            showTargetDot();
+        });
     }
 
     function shareOnX() {

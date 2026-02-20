@@ -129,6 +129,23 @@ html, body {
     letter-spacing: 0.1em;
 }
 
+/* Countdown */
+#countdown {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(5rem, 25vw, 10rem);
+    font-weight: 900;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+#countdown.hidden {
+    display: none;
+}
+
 /* Game */
 #game-screen {
     cursor: crosshair;
