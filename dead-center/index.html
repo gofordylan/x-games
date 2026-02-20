@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#0d0d1a">
+    <meta name="theme-color" content="#ffffff">
     <meta property="og:title" content="Spot On">
     <meta property="og:description" content="A dot appears. Remember where it was. Tap that spot.">
     <meta name="twitter:card" content="summary_large_image">
@@ -12,48 +12,36 @@
     <title>Spot On</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="scanlines"></div>
-    <div class="vignette"></div>
-
     <div id="title-screen" class="screen active">
-        <div class="arcade-border">
-            <h1><span class="neon-pink">SPOT</span><br><span class="neon-cyan">ON</span></h1>
-            <p class="tagline">HOW SHARP IS YOUR MEMORY?</p>
+        <div class="title-block">
+            <h1>SPOT ON</h1>
+            <hr>
+            <p class="desc">A dot appears. It disappears. Tap where it was.</p>
+            <p class="meta">5 rounds / avg distance</p>
         </div>
-        <button id="start-btn">INSERT COIN</button>
-        <p class="credit">CREDIT 01</p>
+        <button id="start-btn">START</button>
     </div>
 
     <div id="rules-screen" class="screen">
-        <div class="arcade-border">
-            <h2 class="rules-title neon-cyan">HOW TO PLAY</h2>
-            <div class="rules-content">
-                <div class="rule">
-                    <span class="rule-icon neon-pink">&#9673;</span>
-                    <span class="rule-text">A DOT APPEARS</span>
-                </div>
-                <div class="rule">
-                    <span class="rule-icon neon-cyan">&#9678;</span>
-                    <span class="rule-text">IT VANISHES</span>
-                </div>
-                <div class="rule">
-                    <span class="rule-icon neon-pink">&#8853;</span>
-                    <span class="rule-text">TAP THAT SPOT</span>
-                </div>
-            </div>
-            <p class="rules-rounds">5 ROUNDS // AVG DISTANCE = SCORE</p>
+        <div class="rules-block">
+            <div class="rule-row"><span class="rule-num">01</span><span>A dot appears on screen</span></div>
+            <div class="rule-row"><span class="rule-num">02</span><span>It disappears</span></div>
+            <div class="rule-row"><span class="rule-num">03</span><span>Tap where it was</span></div>
         </div>
-        <button id="rules-btn">READY</button>
+        <button id="rules-btn">GO</button>
     </div>
 
     <div id="game-screen" class="screen">
         <div id="countdown"></div>
+        <div id="game-hud">
+            <span>SPOT ON</span>
+            <span id="round-indicator"></span>
+        </div>
         <div id="target-dot"></div>
-        <div id="round-indicator"></div>
         <div id="tap-area"></div>
         <div id="reveal-overlay" class="hidden">
             <div id="crosshair-center"></div>
@@ -68,21 +56,28 @@
     </div>
 
     <div id="result-screen" class="screen">
-        <div class="arcade-border">
-            <h2 class="neon-cyan">GAME OVER</h2>
+        <div class="result-block">
+            <div class="result-header">
+                <span>SPOT ON</span>
+                <span>RESULTS</span>
+            </div>
+            <hr>
             <div class="rounds-detail" id="rounds-detail"></div>
-            <div class="stat">
-                <span class="stat-value neon-pink" id="final-distance">0.0</span>
-                <span class="stat-label">AVG PX OFF</span>
+            <hr>
+            <div class="result-row">
+                <span class="result-key">DISTANCE</span>
+                <span class="result-val" id="final-distance">0.0</span>
             </div>
-            <div class="stat">
-                <span class="stat-value neon-cyan" id="final-grade"></span>
-                <span class="stat-label">RANK</span>
+            <div class="result-row">
+                <span class="result-key">GRADE</span>
+                <span class="result-val" id="final-grade"></span>
             </div>
+            <hr>
         </div>
-        <button id="share-btn">SHARE ON X</button>
-        <button id="replay-btn">CONTINUE?</button>
-        <p class="credit">CREDIT 00</p>
+        <div class="result-actions">
+            <button id="share-btn">SHARE</button>
+            <button id="replay-btn">AGAIN</button>
+        </div>
     </div>
 
     <script src="game.js"></script>
